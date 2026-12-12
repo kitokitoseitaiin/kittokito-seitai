@@ -488,6 +488,36 @@
 
     /* ===== BA ===== */
     .ba-grid { display:grid; gap:28px; }
+    /* スマホでは横スワイプで見る形にして、縦の長さを抑える */
+    @media(max-width:700px){
+      .ba-grid {
+        display:flex; gap:14px;
+        overflow-x:auto; scroll-snap-type:x mandatory;
+        -webkit-overflow-scrolling:touch;
+        padding-bottom:10px; margin-inline:-4px; padding-inline:4px;
+        scrollbar-width:none;
+      }
+      .ba-grid::-webkit-scrollbar { display:none; }
+      .ba-grid > .ba-card {
+        flex:0 0 86%; scroll-snap-align:center;
+      }
+      .ba-swipe-hint { display:block; }
+    }
+    .ba-swipe-hint {
+      display:none; text-align:center; font-size:13px;
+      color:var(--text-mid); margin-bottom:12px;
+    }
+    /* イベント写真：縦に積まず、高さをそろえて並べる */
+    .event-gallery {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:12px; align-items:start;
+    }
+    .event-gallery img {
+      width:100%; height:240px; object-fit:cover; object-position:center top;
+      border-radius:12px; display:block;
+    }
+    @media(max-width:700px){
+      .event-gallery img { height:150px; }
+    }
     .ba-card {
       background:#fff; border-radius:var(--radius);
       padding:28px; box-shadow:var(--shadow);
@@ -1074,10 +1104,10 @@
     <div class="fade-up" style="margin-top:40px;">
       <h3 style="font-size:16px;color:var(--green-dark);margin-bottom:6px;">📸 セミナー・整体イベントでの活動</h3>
       <p style="font-size:13px;color:var(--text-mid);margin-bottom:14px;">KYTセミナーや整体イベントに参加し、日々技術の研鑽を続けています。</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;align-items:start;">
-        <img src="event1.webp" alt="整体イベントでの施術の様子" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block;" />
-        <img src="event2.webp" alt="整体イベントにて" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block;" />
-        <img src="event3.webp" alt="整体イベントで施術を受けられた方の笑顔" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block;" />
+      <div class="event-gallery">
+        <img src="event1.webp" alt="整体イベントでの施術の様子" loading="lazy" />
+        <img src="event2.webp" alt="整体イベントにて" loading="lazy" />
+        <img src="event3.webp" alt="整体イベントで施術を受けられた方の笑顔" loading="lazy" />
       </div>
     </div>
   </div>
@@ -1092,6 +1122,7 @@
       <p>※写真はご本人の許可をいただき掲載しています。</p>
       <div class="divider"></div>
     </div>
+    <p class="ba-swipe-hint fade-up">👉 横にスワイプしてご覧ください（全4件）</p>
     <div class="ba-grid">
 
       <div class="ba-card fade-up">
@@ -1346,37 +1377,12 @@
       ナビで案内される道は狭く、乗用車が通りづらい場合があります。以下のルート案内をご参考ください。
     </div>
 
-    <!-- こちらへどうぞ -->
-    <div class="fade-up" style="margin-top:28px;">
-      <h3 class="a-h3" style="color:var(--green-dark);margin-bottom:14px;">✅ こちらへどうぞ</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:16px;">
-        <div class="r-img-card">
-          <img src="route1.webp?v=2" alt="ルート案内1" loading="lazy" style="width:100%;border-radius:8px;display:block;" />
-          <p>🚗 黒河の交差点から来られる場合、北方向へ300m程直進してください。一旦狭い道になりますが、そのまま直進してください。</p>
-        </div>
-        <div class="r-img-card">
-          <img src="route2.webp" alt="ルート案内2" loading="lazy" style="width:100%;border-radius:8px;display:block;" />
-          <p>🚗 歌の森小学校側から来られる場合、赤矢印のように右折して、その後約200m程直進してください</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- 入らないでください -->
-    <div class="fade-up" style="margin-top:28px;">
-      <div style="background:#fff1f2;border:2px solid #fca5a5;border-radius:var(--radius-sm);padding:14px 18px;margin-bottom:14px;">
-        <strong style="color:#dc2626;">⚠️ この道には入らないでください！道が狭くなり危険です</strong>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px;">
-        <div class="r-img-card">
-          <img src="route_ng1.webp?v=2" alt="進入禁止ルート1" loading="lazy" style="width:100%;border-radius:8px;display:block;" />
-        </div>
-        <div class="r-img-card">
-          <img src="route_ng2.webp?v=2" alt="進入禁止ルート2" loading="lazy" style="width:100%;border-radius:8px;display:block;" />
-        </div>
-        <div class="r-img-card">
-          <img src="route_ng3.webp?v=2" alt="進入禁止ルート3" loading="lazy" style="width:100%;border-radius:8px;display:block;" />
-        </div>
-      </div>
+    <!-- 道順の詳しい案内（写真つきの専用ページへ） -->
+    <div class="fade-up" style="margin-top:22px;text-align:center;">
+      <a href="route.html" class="v-more" style="display:inline-block;text-decoration:none;">🚗 写真つきの道順を見る →</a>
+      <p style="font-size:13px;color:var(--text-mid);margin-top:10px;line-height:1.8;">
+        正しいルート・通らないでいただきたい道を、写真つきでご案内しています。
+      </p>
     </div>
   </div>
 </section>
