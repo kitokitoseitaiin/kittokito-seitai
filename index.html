@@ -451,6 +451,16 @@
     }
     .v-card.google .v-tag { background:#e8f0fe; color:#4285f4; }
     .v-disc { font-size:12px; color:var(--text-mid); margin-top:8px; text-align:right; }
+    /* もっと見るボタン（JSが有効なときだけ一部を隠す） */
+    .v-card.v-hidden { display:none; }
+    .v-more-wrap { text-align:center; margin-top:26px; }
+    .v-more {
+      font-family:inherit; font-size:15px; font-weight:700; cursor:pointer;
+      color:var(--green-dark); background:#fff;
+      border:2px solid var(--green-mid); border-radius:50px;
+      padding:13px 34px; transition:background .2s, color .2s, transform .15s;
+    }
+    .v-more:hover { background:var(--green-mid); color:#fff; transform:translateY(-2px); }
     .v-photo { margin:12px 0 0; }
     .v-photo img {
       width:100%; height:auto; display:block;
@@ -1053,6 +1063,10 @@
 
     </div>
 
+    <div class="v-more-wrap">
+      <button type="button" class="v-more" id="voicesMore" aria-expanded="false">もっと見る</button>
+    </div>
+
     <div class="fade-up" style="margin-top:40px;">
       <h3 style="font-size:16px;color:var(--green-dark);margin-bottom:6px;">📸 セミナー・整体イベントでの活動</h3>
       <p style="font-size:13px;color:var(--text-mid);margin-bottom:14px;">KYTセミナーや整体イベントに参加し、日々技術の研鑽を続けています。</p>
@@ -1478,6 +1492,36 @@
     navOverlay.classList.remove('open');
   }
   navOverlay.addEventListener('click', closeMobileNav);
+
+  // お客様の声：最初は6件だけ表示し、「もっと見る」で残りを開く
+  (function () {
+    const SHOW = 6;
+    const btn = document.getElementById('voicesMore');
+    const cards = document.querySelectorAll('.voices-grid .v-card');
+    if (!btn || cards.length <= SHOW) { if (btn) btn.parentElement.remove(); return; }
+
+    const hidden = [...cards].slice(SHOW);
+    const setLabel = () => { btn.textContent = `もっと見る（あと${hidden.length}件）`; };
+    hidden.forEach(c => c.classList.add('v-hidden'));
+    setLabel();
+
+    btn.addEventListener('click', () => {
+      const opening = btn.getAttribute('aria-expanded') === 'false';
+      hidden.forEach(c => {
+        c.classList.toggle('v-hidden', !opening);
+        if (opening) c.classList.add('vis');   // 開いた分もすぐ表示する
+      });
+      btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      if (opening) {
+        btn.textContent = '閉じる';
+      } else {
+        setLabel();
+        const top = document.getElementById('voices').getBoundingClientRect().top + window.scrollY
+                  - document.querySelector('header').offsetHeight - 8;
+        window.scrollTo({ top, behavior: 'auto' });
+      }
+    });
+  })();
 
   // ページ内リンク：遅延読み込み画像で高さが変わっても確実に目的地へ届くようにする
   (function () {
