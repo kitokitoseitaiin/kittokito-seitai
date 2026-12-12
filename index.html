@@ -452,7 +452,7 @@
     .v-card.google .v-tag { background:#e8f0fe; color:#4285f4; }
     .v-disc { font-size:12px; color:var(--text-mid); margin-top:8px; text-align:right; }
     /* もっと見るボタン（JSが有効なときだけ一部を隠す） */
-    .v-card.v-hidden { display:none; }
+    .v-card.v-hidden, .reason-card.v-hidden { display:none; }
     .v-more-wrap { text-align:center; margin-top:26px; }
     .v-more {
       font-family:inherit; font-size:15px; font-weight:700; cursor:pointer;
@@ -878,6 +878,10 @@
         <p>「どこを選べばいいか分からない」という方へ。当院には<strong>同業の整体師の方</strong>も施術を受けに来られています。</p>
       </div>
 
+    </div>
+
+    <div class="v-more-wrap">
+      <button type="button" class="v-more" id="reasonsMore" aria-expanded="false">もっと見る</button>
     </div>
   </div>
 </section>
@@ -1493,15 +1497,14 @@
   }
   navOverlay.addEventListener('click', closeMobileNav);
 
-  // お客様の声：最初は6件だけ表示し、「もっと見る」で残りを開く
-  (function () {
-    const SHOW = 6;
-    const btn = document.getElementById('voicesMore');
-    const cards = document.querySelectorAll('.voices-grid .v-card');
-    if (!btn || cards.length <= SHOW) { if (btn) btn.parentElement.remove(); return; }
+  // 長いセクションは一部だけ表示し、「もっと見る」で残りを開く
+  function setupMore(btnId, cardSelector, sectionId, show, unit) {
+    const btn = document.getElementById(btnId);
+    const cards = document.querySelectorAll(cardSelector);
+    if (!btn || cards.length <= show) { if (btn) btn.parentElement.remove(); return; }
 
-    const hidden = [...cards].slice(SHOW);
-    const setLabel = () => { btn.textContent = `もっと見る（あと${hidden.length}件）`; };
+    const hidden = [...cards].slice(show);
+    const setLabel = () => { btn.textContent = `もっと見る（あと${hidden.length}${unit}）`; };
     hidden.forEach(c => c.classList.add('v-hidden'));
     setLabel();
 
@@ -1516,12 +1519,14 @@
         btn.textContent = '閉じる';
       } else {
         setLabel();
-        const top = document.getElementById('voices').getBoundingClientRect().top + window.scrollY
+        const top = document.getElementById(sectionId).getBoundingClientRect().top + window.scrollY
                   - document.querySelector('header').offsetHeight - 8;
         window.scrollTo({ top, behavior: 'auto' });
       }
     });
-  })();
+  }
+  setupMore('reasonsMore', '.reasons-grid .reason-card', 'reasons', 5, '件');
+  setupMore('voicesMore',  '.voices-grid .v-card',       'voices',  6, '件');
 
   // ページ内リンク：遅延読み込み画像で高さが変わっても確実に目的地へ届くようにする
   (function () {
