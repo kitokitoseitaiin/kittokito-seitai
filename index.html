@@ -452,7 +452,7 @@
     .v-card.google .v-tag { background:#e8f0fe; color:#4285f4; }
     .v-disc { font-size:12px; color:var(--text-mid); margin-top:8px; text-align:right; }
     /* もっと見るボタン（JSが有効なときだけ一部を隠す） */
-    .v-card.v-hidden, .reason-card.v-hidden { display:none; }
+    .v-card.v-hidden, .reason-card.v-hidden, .msg-box.v-hidden { display:none; }
     .v-more-wrap { text-align:center; margin-top:26px; }
     .v-more {
       font-family:inherit; font-size:15px; font-weight:700; cursor:pointer;
@@ -1219,7 +1219,10 @@
           <div class="d-feat"><span class="d-feat-icon">📅</span><div class="d-feat-body"><strong>平日は忙しい方の"週末ケア"に対応</strong></div></div>
         </div>
         <p class="d-text" style="margin-top:16px;">腰・膝・肩などの悩みに関することはお気軽にご相談いただければ幸いです。</p>
-        <div class="msg-box">
+        <div class="v-more-wrap" style="margin-top:18px;">
+          <button type="button" class="v-more" id="directorMore" aria-expanded="false">院長の想いを読む →</button>
+        </div>
+        <div class="msg-box" id="directorMsg">
           <p class="mq">「もっと丁寧に診てあげたい」</p>
           <p>病院で働く中で、ずっと心の中にあった気持ちがあります。<br>
           現場では、一人ひとりに十分な時間をかけることが難しく、また流れ作業のようなリハビリや施術になっていることも正直少なくありません。<br>
@@ -1533,6 +1536,20 @@
   }
   setupMore('reasonsMore', '.reasons-grid .reason-card', 'reasons', 5, '件');
   setupMore('voicesMore',  '.voices-grid .v-card',       'voices',  6, '件');
+
+  // 院長あいさつ：想いの部分は開閉式にする
+  (function () {
+    const btn = document.getElementById('directorMore');
+    const msg = document.getElementById('directorMsg');
+    if (!btn || !msg) return;
+    msg.classList.add('v-hidden');
+    btn.addEventListener('click', () => {
+      const opening = btn.getAttribute('aria-expanded') === 'false';
+      msg.classList.toggle('v-hidden', !opening);
+      btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      btn.textContent = opening ? '閉じる' : '院長の想いを読む →';
+    });
+  })();
 
   // ページ内リンク：遅延読み込み画像で高さが変わっても確実に目的地へ届くようにする
   (function () {
