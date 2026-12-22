@@ -802,17 +802,28 @@
   <a href="#faq" onclick="closeMobileNav()">Q&amp;A</a>
 </div>
 
-<!-- 期間限定お知らせ（2027-01-09 24:00 JST で自動非表示） -->
-<div class="notice-bar" id="noticeBar" data-until="2027-01-09T23:59:59+09:00">
-  <strong>🎍 年末年始の営業｜12月26日（土）〜30日（水）／ 1月9日（土）より営業開始</strong><br>
+<!-- 期間限定お知らせ（12/30までは年末／12/31からは年始に自動で切り替わる） -->
+<div class="notice-bar" id="noticeBar" data-until="2026-12-30T23:59:59+09:00">
+  <strong>🎍 年末も営業します｜12月26日（土）〜30日（水）</strong><br>
+  新しい年を気持ちよく迎えるために。<strong>痛みでお悩みの方</strong>は今年のうちにご相談ください✨
+  <a href="https://line.me/R/ti/p/@432hfglq" target="_blank" rel="noopener">ご予約はLINEから →</a>
+</div>
+<div class="notice-bar" data-from="2026-12-31T00:00:00+09:00" data-until="2027-01-09T23:59:59+09:00" hidden>
+  <strong>🎍 年始は1月9日（土）より営業いたします</strong><br>
   <strong>痛みでお悩みの方</strong>は、お気軽にご相談ください✨
   <a href="https://line.me/R/ti/p/@432hfglq" target="_blank" rel="noopener">ご予約はLINEから →</a>
 </div>
 <script>
   (function () {
-    // data-until を過ぎたお知らせは自動的に消す（上部の帯・年末案内など）
+    const now = Date.now();
+    // data-until を過ぎたお知らせは自動的に消す
     document.querySelectorAll('[data-until]').forEach(el => {
-      if (Date.now() > new Date(el.dataset.until).getTime()) el.remove();
+      if (now > new Date(el.dataset.until).getTime()) el.remove();
+    });
+    // data-from の日時になったら表示する（年始の案内など）
+    document.querySelectorAll('[data-from]').forEach(el => {
+      if (now >= new Date(el.dataset.from).getTime()) el.hidden = false;
+      else el.remove();
     });
   })();
 </script>
@@ -823,7 +834,7 @@
   <div class="hero-orb1"></div>
   <div class="hero-orb2"></div>
   <div class="hero-content">
-    <p class="hero-catch">富山県射水市の整体なら</p>
+    <p class="hero-catch">射水市の整体なら</p>
     <h1>
       <span class="accent-txt">きときと整体院</span>
     </h1>
@@ -861,15 +872,24 @@
   </div>
 </section>
 
-<!-- 年末年始の営業案内（2027-01-09 24:00 JST で自動非表示） -->
+<!-- 年末年始の営業案内（12/30までは年末／12/31からは年始の内容に自動で切り替わる） -->
 <section class="year-end js-expire" data-until="2027-01-09T23:59:59+09:00">
   <div class="container">
     <div class="ye-box">
-      <p class="ye-label">🎍 年末年始の営業について</p>
-      <p class="ye-dates js-expire" data-until="2026-12-30T23:59:59+09:00">年内：12月26日<span>（土）</span> 〜 30日<span>（水）</span></p>
-      <p class="ye-dates">年始：1月9日<span>（土）</span>より営業開始</p>
-      <p class="ye-sub">上記の期間は通常どおり営業しております。</p>
-      <p class="ye-text">新しい年を気持ちよく迎えるために。<br>痛みでお悩みの方は、お気軽にご相談ください。</p>
+      <!-- 年末（12/30 24:00 JST を過ぎると自動で消える） -->
+      <div class="js-expire" data-until="2026-12-30T23:59:59+09:00">
+        <p class="ye-label">🎍 年末の営業について</p>
+        <p class="ye-dates">12月26日<span>（土）</span> 〜 30日<span>（水）</span></p>
+        <p class="ye-sub">上記の期間も通常どおり営業しております。</p>
+        <p class="ye-text">新しい年を気持ちよく迎えるために。<br>痛みでお悩みの方は、今年のうちにご相談ください。</p>
+      </div>
+      <!-- 年始（12/31 00:00 JST から表示される） -->
+      <div class="js-from" data-from="2026-12-31T00:00:00+09:00" hidden>
+        <p class="ye-label">🎍 年始の営業について</p>
+        <p class="ye-dates">1月9日<span>（土）</span>より営業開始</p>
+        <p class="ye-sub">本年もよろしくお願いいたします。</p>
+        <p class="ye-text">痛みでお悩みの方は、<br>お気軽にご相談ください。</p>
+      </div>
       <a class="ye-btn" href="https://line.me/R/ti/p/@432hfglq" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M12 2C6.477 2 2 6.145 2 11.259c0 4.213 2.733 7.794 6.686 9.333.245.09.46.172.46.172s-.032.12-.097.311c-.057.177-.146.46-.146.46s-.021.11.117.151c.138.04.594-.082.594-.082s7.41-4.139 10.003-6.85C20.883 13.37 22 12.374 22 11.259 22 6.145 17.523 2 12 2z"/></svg>
         LINEで予約する
